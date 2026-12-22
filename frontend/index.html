@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10111b">
+    <title>Hackday — Hackathon Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Hackday home">
+          <span class="brand-mark">H</span>
+          <span>hackday<span class="brand-dot">.</span></span>
+        </a>
+        <p class="nav-label">Workspace</p>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+          <button class="nav-item" data-view="events"><span class="nav-icon">▦</span> Events</button>
+          <button class="nav-item" data-view="participants"><span class="nav-icon">♙</span> Participants</button>
+          <button class="nav-item" data-view="teams"><span class="nav-icon">♧</span> Teams</button>
+          <button class="nav-item" data-view="submissions"><span class="nav-icon">↗</span> Submissions</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-tip">
+            <span class="tip-icon">✦</span>
+            <p>Make room for<br><strong>big ideas.</strong></p>
+            <span class="tip-orbit"></span>
+          </div>
+          <div class="profile">
+            <div class="avatar">O</div>
+            <div><strong>Organizer</strong><small>Event workspace</small></div>
+            <span class="profile-menu">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="page-title">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="live-indicator"><i></i> All systems live</span>
+            <button class="icon-button" aria-label="Notifications">♧<span class="notification-dot"></span></button>
+            <div class="avatar avatar-small">O</div>
+          </div>
+        </header>
+
+        <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+        <section class="view-panel active" id="view-overview">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow">MONDAY, DECEMBER 22</p>
+              <h1>Make something <span>amazing.</span></h1>
+              <p class="page-subtitle">Your hackathon command center. Let’s get building.</p>
+            </div>
+            <button class="button button-primary" data-go="events"><span>＋</span> Create an event</button>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total events</span><span class="stat-icon purple">▦</span></div><strong id="count-events">—</strong><small><i class="trend-up">↗</i> Across all tracks</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Participants</span><span class="stat-icon orange">♙</span></div><strong id="count-participants">—</strong><small><i class="trend-up">↗</i> Registered hackers</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Teams formed</span><span class="stat-icon blue">♧</span></div><strong id="count-teams">—</strong><small><i class="trend-up">↗</i> Ready to build</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Projects submitted</span><span class="stat-icon green">↗</span></div><strong id="count-submissions">—</strong><small><i class="trend-up">↗</i> Ideas brought to life</small></article>
+          </div>
+
+          <div class="content-grid">
+            <section class="surface events-surface">
+              <div class="section-heading"><div><p class="eyebrow">ON THE CALENDAR</p><h2>Upcoming events</h2></div><button class="text-button" data-go="events">View all <span>→</span></button></div>
+              <div id="upcoming-events" class="upcoming-list"><div class="empty-state">Loading your events…</div></div>
+            </section>
+            <section class="surface leaderboard-surface">
+              <div class="section-heading"><div><p class="eyebrow">THE LEADERBOARD</p><h2>Top projects</h2></div><span class="trophy">✦</span></div>
+              <div id="leaderboard" class="leaderboard-list"><div class="empty-state">Scores will appear here.</div></div>
+            </section>
+          </div>
+          <section class="surface category-surface">
+            <div class="section-heading"><div><p class="eyebrow">FIND YOUR FOCUS</p><h2>Hackathon tracks</h2></div><button class="text-button" data-go="events">Explore events <span>→</span></button></div>
+            <div class="track-grid" id="track-grid"></div>
+          </section>
+        </section>
+
+        <section class="view-panel" id="view-events">
+          <div class="page-heading"><div><p class="eyebrow">PLAN THE EXPERIENCE</p><h1>Events</h1><p class="page-subtitle">Create and organize hackathons, from kickoff to awards.</p></div></div>
+          <div class="management-layout">
+            <section class="surface form-surface">
+              <div class="section-heading"><div><p class="eyebrow">NEW HACKATHON</p><h2>Create an event</h2></div><span class="form-symbol">＋</span></div>
+              <form id="event-form" class="stacked-form">
+                <label>Event name<input name="name" required minlength="3" maxlength="120" placeholder="e.g. Future Forward Hackathon"></label>
+                <div class="form-row"><label>Track<select name="category_id" class="category-options" required></select></label><label>Venue<input name="venue" required placeholder="City or online"></label></div>
+                <div class="form-row"><label>Starts<input name="starts_at" type="datetime-local" required></label><label>Ends<input name="ends_at" type="datetime-local" required></label></div>
+                <label>Description<textarea name="description" rows="3" placeholder="What will participants build?"></textarea></label>
+                <button class="button button-primary button-wide" type="submit">Create event <span>→</span></button>
+              </form>
+            </section>
+            <section class="surface list-surface"><div class="section-heading"><div><p class="eyebrow">YOUR PROGRAM</p><h2>All events</h2></div><span id="event-total" class="count-pill">0</span></div><div id="event-list" class="data-list"></div></section>
+          </div>
+          <section class="surface schedule-manager">
+            <div class="section-heading"><div><p class="eyebrow">KEEP EVERY MOMENT ON TRACK</p><h2>Event schedule</h2><p class="muted">Add workshops, check-ins, demos, and award sessions.</p></div></div>
+            <form id="schedule-form" class="schedule-form">
+              <label>Hackathon<select name="event_id" class="event-options" required></select></label>
+              <label>Session<input name="title" required minlength="2" maxlength="120" placeholder="Opening keynote"></label>
+              <label>Starts<input name="starts_at" type="datetime-local" required></label>
+              <label>Ends<input name="ends_at" type="datetime-local" required></label>
+              <label>Location<input name="location" maxlength="120" placeholder="Main stage"></label>
+              <label class="schedule-description">Notes<input name="description" maxlength="500" placeholder="Session details (optional)"></label>
+              <button class="button button-secondary" type="submit">Add to schedule</button>
+            </form>
+            <div id="schedule-list" class="data-list"></div>
+          </section>
+          <section class="surface category-manager">
+            <div class="section-heading"><div><p class="eyebrow">ORGANIZE BY INTEREST</p><h2>Manage tracks</h2><p class="muted">Tracks help participants and judges find the right projects.</p></div></div>
+            <form id="category-form" class="inline-form"><input name="name" required minlength="2" maxlength="60" placeholder="New track name"><input name="description" maxlength="240" placeholder="Short description"><button class="button button-secondary" type="submit">Add track</button></form>
+            <div id="category-list" class="category-tags"></div>
+          </section>
+        </section>
+
+        <section class="view-panel" id="view-participants">
+          <div class="page-heading"><div><p class="eyebrow">WELCOME THE MAKERS</p><h1>Participants</h1><p class="page-subtitle">Keep registration organized and connect hackers with their teams.</p></div></div>
+          <div class="management-layout">
+            <section class="surface form-surface">
+              <div class="section-heading"><div><p class="eyebrow">REGISTRATION</p><h2>Add a participant</h2></div><span class="form-symbol orange-symbol">♙</span></div>
+              <form id="participant-form" class="stacked-form">
+                <label>Hackathon<select name="event_id" class="event-options" required></select></label>
+                <label>Full name<input name="full_name" required minlength="2" maxlength="100" placeholder="Alex Morgan"></label>
+                <label>Email address<input name="email" type="email" required placeholder="alex@example.com"></label>
+                <label>School or organization<input name="institution" maxlength="120" placeholder="University or company"></label>
+                <label>Team <span class="optional">optional</span><select name="team_id" class="team-options"><option value="">Join a team later</option></select></label>
+                <button class="button button-primary button-wide" type="submit">Register participant <span>→</span></button>
+              </form>
+            </section>
+            <section class="surface list-surface"><div class="section-heading"><div><p class="eyebrow">THE COMMUNITY</p><h2>Registered participants</h2></div><span id="participant-total" class="count-pill">0</span></div><div id="participant-list" class="data-list"></div></section>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-teams">
+          <div class="page-heading"><div><p class="eyebrow">BETTER TOGETHER</p><h1>Teams</h1><p class="page-subtitle">Build balanced teams and give every idea a track.</p></div></div>
+          <div class="management-layout">
+            <section class="surface form-surface">
+              <div class="section-heading"><div><p class="eyebrow">START BUILDING</p><h2>Create a team</h2></div><span class="form-symbol blue-symbol">♧</span></div>
+              <form id="team-form" class="stacked-form">
+                <label>Hackathon<select name="event_id" class="event-options" required></select></label>
+                <label>Team name<input name="name" required minlength="2" maxlength="80" placeholder="The Night Owls"></label>
+                <label>Project track<select name="category_id" class="category-options" required></select></label>
+                <button class="button button-primary button-wide" type="submit">Create team <span>→</span></button>
+              </form>
+            </section>
+            <section class="surface list-surface"><div class="section-heading"><div><p class="eyebrow">COLLABORATION</p><h2>Active teams</h2></div><span id="team-total" class="count-pill">0</span></div><div id="team-list" class="data-list"></div></section>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-submissions">
+          <div class="page-heading"><div><p class="eyebrow">FROM IDEA TO IMPACT</p><h1>Submissions</h1><p class="page-subtitle">Collect project demos and recognize standout work.</p></div></div>
+          <div class="management-layout">
+            <section class="surface form-surface">
+              <div class="section-heading"><div><p class="eyebrow">PROJECT ENTRY</p><h2>Submit a project</h2></div><span class="form-symbol green-symbol">↗</span></div>
+              <form id="submission-form" class="stacked-form">
+                <label>Team<select name="team_id" class="team-options" required></select></label>
+                <label>Project title<input name="title" required minlength="3" maxlength="120" placeholder="A project worth sharing"></label>
+                <label>Project URL<input name="project_url" type="url" required placeholder="https://github.com/team/project"></label>
+                <label>Summary<textarea name="summary" rows="4" required minlength="10" maxlength="1500" placeholder="What does it do, and who does it help?"></textarea></label>
+                <button class="button button-primary button-wide" type="submit">Submit project <span>→</span></button>
+              </form>
+            </section>
+            <section class="surface list-surface"><div class="section-heading"><div><p class="eyebrow">SHOWCASE</p><h2>Projects & judging</h2></div><span id="submission-total" class="count-pill">0</span></div><div id="submission-list" class="data-list"></div></section>
+          </div>
+        </section>
+        <footer class="footer"><span>Made for people who make things.</span><span>Hackday <i>✦</i></span></footer>
+      </main>
+    </div>
+  </body>
+</html>
